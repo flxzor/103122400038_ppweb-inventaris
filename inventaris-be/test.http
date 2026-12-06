@@ -1,0 +1,108 @@
+@baseUrl = http://localhost:3001
+
+### 1. Buat kategori
+# @name createCategory
+POST {{baseUrl}}/categories
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Elektronik" }
+
+### 2. Daftar semua kategori
+GET {{baseUrl}}/categories
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### 3. Buat produk
+# @name createProduct
+POST {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "name": "Mouse Wireless",
+  "sku": "MW-001",
+  "price": 150000,
+  "stock": 4,
+  "categoryId": "{{createCategory.response.body.id}}"
+}
+
+### 4. Daftar semua produk
+GET {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### 5. Filter produk (search & lowStock)
+GET {{baseUrl}}/products?search=Mouse&lowStock=true
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### 6. Update produk
+PATCH {{baseUrl}}/products/{{createProduct.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+Content-Type: application/json
+
+{
+  "price": 140000,
+  "stock": 12
+}
+
+### 7. Hapus produk
+DELETE {{baseUrl}}/products/{{createProduct.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### 8. Hapus kategori
+DELETE {{baseUrl}}/categories/{{createCategory.response.body.id}}
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### --- AUTH ---
+
+### 9. Registrasi
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "email": "budi@example.com", "password": "rahasia123" }
+
+### 10. Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "budi@example.com", "password": "rahasia123" }
+
+### 11. Login password salah -> 401
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "budi@example.com", "password": "salah-total" }
+
+### 12. Register email sama -> 409
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "email": "budi@example.com", "password": "rahasia123" }
+
+### 13. Register password pendek -> 400
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{ "email": "ani@example.com", "password": "123" }
+
+### --- UJI GUARD JWT ---
+
+### 14. Produk TANPA token -> 401
+GET {{baseUrl}}/products
+
+### 15. Produk DENGAN token -> 200
+GET {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}
+
+### 16. Token diubah (ditambah 1 karakter di akhir) -> 401
+GET {{baseUrl}}/products
+Authorization: Bearer {{login.response.body.accessToken}}x
+
+### 17. Kategori TANPA token -> 401
+GET {{baseUrl}}/categories
+
+### 18. Uji rate limit (kirim 11 kali dalam 1 menit -> request ke-11 = 429)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{ "email": "budi@example.com", "password": "salah-total" }

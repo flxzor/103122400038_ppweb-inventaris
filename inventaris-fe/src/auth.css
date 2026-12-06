@@ -1,0 +1,35 @@
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.muted {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+.auth-wrap {
+  max-width: 380px;
+  margin: 10vh auto 0;
+  padding: 0 16px;
+  text-align: left;
+}
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.auth-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+}
+.link-button {
+  background: none;
+  border: none;
+  color: #2563eb;
+  padding: 0;
+  text-decoration: underline;
+}
