@@ -1,7 +1,9 @@
 import type { Category, Product, ProductInput } from "./types";
 import { clearSession, getToken, UNAUTHORIZED_EVENT } from "./auth";
 
-const BASE_URL = "http://localhost:3001";
+const BASE_URL =
+  (import.meta.env.VITE_API_URL as string | undefined)?.replace(/\/$/, "") ||
+  "/api";
 
 export interface AuthResponse {
   accessToken: string;
