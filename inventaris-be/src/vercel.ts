@@ -1,5 +1,7 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { createApp } from './bootstrap.js';
+import { NestFactory } from '@nestjs/core';
+import { AppModule } from './app.module.js';
+import { configureApp } from './bootstrap.js';
 
 type RequestHandler = (
   req: IncomingMessage,
@@ -15,7 +17,8 @@ let handlerPromise: Promise<RequestHandler> | undefined;
 function getHandler(): Promise<RequestHandler> {
   if (!handlerPromise) {
     handlerPromise = (async () => {
-      const app = await createApp();
+      const app = await NestFactory.create(AppModule);
+      configureApp(app);
       await app.init();
       return app.getHttpAdapter().getInstance() as RequestHandler;
     })().catch((error: unknown) => {

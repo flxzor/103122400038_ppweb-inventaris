@@ -3,9 +3,9 @@
   "services": {
     "inventaris-be": {
       "root": "inventaris-be",
-      "framework": "express",
-      "entrypoint": "dist/vercel.js",
-      "buildCommand": "npx prisma generate && npm run build"
+      "framework": "nestjs",
+      "buildCommand": "npx prisma generate && npm run build",
+      "outputDirectory": "dist"
     },
     "inventaris-fe": {
       "root": "inventaris-fe",
