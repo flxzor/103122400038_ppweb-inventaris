@@ -9,6 +9,7 @@ export interface Category {
 export interface Product {
   id: string;
   name: string;
+  sku: string;
   price: number;
   stock: number;
   categoryId: string;
@@ -17,6 +18,7 @@ export interface Product {
 
 export interface ProductInput {
   name: string;
+  sku: string;
   price: number;
   stock: number;
   categoryId: string;

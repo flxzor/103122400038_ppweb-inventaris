@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import { api } from "./api";
 import AuthPage from "./AuthPage";
+import ChatBot from "./ChatBot";
 import { clearSession, getEmail, getToken, UNAUTHORIZED_EVENT } from "./auth";
 import type { Category, Product, ProductInput } from "./types";
 import "./App.css";
@@ -30,6 +31,7 @@ function Inventory({
   // Form produk (tambah / edit)
   const [editingId, setEditingId] = useState<string | null>(null);
   const [productName, setProductName] = useState("");
+  const [sku, setSku] = useState("");
   const [price, setPrice] = useState("");
   const [stock, setStock] = useState("");
   const [categoryId, setCategoryId] = useState("");
@@ -97,9 +99,15 @@ function Inventory({
     };
   }, [search, filterCategoryId, lowStockOnly]);
 
+  function refreshAll() {
+    void loadProducts();
+    void loadCategories();
+  }
+
   function resetProductForm() {
     setEditingId(null);
     setProductName("");
+    setSku("");
     setPrice("");
     setStock("");
     setCategoryId("");
@@ -134,6 +142,7 @@ function Inventory({
 
     const payload: ProductInput = {
       name: productName.trim(),
+      sku: sku.trim(),
       price: Number(price),
       stock: Number(stock),
       categoryId,
@@ -155,6 +164,7 @@ function Inventory({
   function handleStartEdit(product: Product) {
     setEditingId(product.id);
     setProductName(product.name);
+    setSku(product.sku);
     setPrice(String(product.price));
     setStock(String(product.stock));
     setCategoryId(product.categoryId);
@@ -244,6 +254,14 @@ function Inventory({
             required
           />
           <input
+            type="text"
+            placeholder="SKU (mis. MIE-001)"
+            value={sku}
+            onChange={(e) => setSku(e.target.value)}
+            maxLength={100}
+            required
+          />
+          <input
             type="number"
             placeholder="Harga"
             min={0}
@@ -326,6 +344,7 @@ function Inventory({
               <thead>
                 <tr>
                   <th>Nama</th>
+                  <th>SKU</th>
                   <th>Kategori</th>
                   <th>Harga</th>
                   <th>Stok</th>
@@ -336,6 +355,7 @@ function Inventory({
                 {products.map((p) => (
                   <tr key={p.id}>
                     <td>{p.name}</td>
+                    <td>{p.sku}</td>
                     <td>{p.category?.name ?? "-"}</td>
                     <td>Rp {p.price.toLocaleString("id-ID")}</td>
                     <td className={p.stock <= 5 ? "low-stock" : undefined}>
@@ -366,6 +386,7 @@ function Inventory({
           </div>
         )}
       </section>
+      <ChatBot onDataChanged={refreshAll} />
     </div>
   );
 }

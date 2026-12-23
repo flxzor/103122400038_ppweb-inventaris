@@ -106,3 +106,18 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 { "email": "budi@example.com", "password": "salah-total" }
+
+### --- AI ---
+
+### 19. Chat AI dengan token -> 200
+POST {{baseUrl}}/ai/chat
+Content-Type: application/json
+Authorization: Bearer {{login.response.body.accessToken}}
+
+{ "message": "Produk apa saja yang stoknya menipis?" }
+
+### 20. Chat AI tanpa token -> 401
+POST {{baseUrl}}/ai/chat
+Content-Type: application/json
+
+{ "message": "Berapa total stok?" }
